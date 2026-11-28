@@ -1,0 +1,10 @@
+{
+  "name": "stakeholdercoverage",
+  "description": "Elixir library and Mix task: which buying roles are covered per account and which accounts are single-threaded, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

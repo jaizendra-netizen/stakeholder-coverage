@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stakeholdercoverage | OneGTMLab</title>
+<meta name="description" content="Elixir library and Mix task: which buying roles are covered per account and which accounts are single-threaded, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">stakeholder_coverage</h1>
+<p dir="auto">An Elixir library and Mix task for <a href="https://www.onegtmlab.dev/glossary/stakeholder-mapping">stakeholder mapping</a>: from a contacts CSV it shows, per<br>
+account, which buying roles are covered, which are missing and which accounts are single-threaded (one contact only).<br>
+Offline, no dependencies. Built by <a href="https://www.onegtmlab.dev/glossary/stakeholder-mapping">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<div class="highlight highlight-source-elixir" dir="auto"><pre class="notranslate"><span class="pl-kos">{</span><span class="pl-pds">:stakeholder_coverage</span><span class="pl-kos">,</span> <span class="pl-s">"~&gt; 1.0"</span><span class="pl-kos">}</span></pre></div>
+<div class="highlight highlight-source-csv" dir="auto"><pre class="notranslate"><span class="pl-en">account</span><span class="pl-k">,</span><span class="pl-en">name</span><span class="pl-k">,</span><span class="pl-en">role</span>
+<span class="pl-s">Acme</span><span class="pl-k">,</span><span class="pl-s">Ann</span><span class="pl-k">,</span><span class="pl-s">Champion</span>
+<span class="pl-s">Acme</span><span class="pl-k">,</span><span class="pl-s">Bo</span><span class="pl-k">,</span><span class="pl-s">Economic Buyer</span>
+<span class="pl-s">Acme</span><span class="pl-k">,</span><span class="pl-s">Cy</span><span class="pl-k">,</span><span class="pl-s">Technical Evaluator</span>
+<span class="pl-s">Globex</span><span class="pl-k">,</span><span class="pl-s">Di</span><span class="pl-k">,</span><span class="pl-s">champion</span></pre></div>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">mix stakeholder.coverage contacts.csv
+<span class="pl-c"><span class="pl-c">#</span> Globex: 1 contacts, missing economic_buyer, technical_evaluator  SINGLE-THREADED</span>
+<span class="pl-c"><span class="pl-c">#</span> Acme: 3 contacts, all roles covered</span></pre></div>
+<p dir="auto">Required roles default to champion, economic_buyer and technical_evaluator; use <code class="notranslate">--roles a,b</code> for your own. Role names are matched<br>
+ignoring case, spaces and hyphens. See the <a href="https://www.onegtmlab.dev/glossary/stakeholder-mapping">stakeholder mapping glossary entry</a>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">mix <span class="pl-c1">test</span></pre></div>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/stakeholder-coverage">github.com/jaizendra-netizen/stakeholder-coverage</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
